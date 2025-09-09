@@ -165,7 +165,7 @@ def stream_socket():
         sock.close()
 
 
-def tcp_com(host: str, port: int, timeout: int = TIMEOUT) -> Optional[bytes]:
+def tcp(host: str, port: int, timeout: int = TIMEOUT) -> Optional[bytes]:
 
     try:
         remote_ip = socket.gethostbyname(host)
@@ -201,7 +201,7 @@ if __name__ == "__main__":
     # The response will contain the redirect information.
     host = "www.google.com"
     port = 80
-    response_data = tcp_com(host, port)
+    response_data = tcp(host, port)
 
     if response_data:
         print(response_data)  # Print the HTTP status code
